@@ -133,7 +133,7 @@ route_family() {
 # трафик ciadpi (uid ${BYPASS_UID}) идёт напрямую через ${WAN_IF}
 ip ${fam} rule del pref 28000 2>/dev/null
 ip ${fam} rule add from all uidrange ${BYPASS_UID}-${BYPASS_UID} lookup ${TABLE_BYPASS} pref 28000
-ip ${fam} route flush table ${TABLE_BYPASS}
+ip ${fam} route flush table ${TABLE_BYPASS} 2>/dev/null
 ip ${fam} route add default via ${gw} dev ${WAN_IF} metric 50 table ${TABLE_BYPASS}
 # страховка: если шлюз пропадёт, ciadpi не должен уйти в туннель
 ip ${fam} route add unreachable default metric 100 table ${TABLE_BYPASS}
@@ -142,7 +142,7 @@ ip ${fam} route add unreachable default metric 100 table ${TABLE_BYPASS}
 # (для IPv6 клиенты обычно имеют глобальные адреса, исключениями их не покрыть)
 ip ${fam} rule del pref 27000 2>/dev/null
 ip ${fam} rule add iif ${TUN} lookup ${TABLE_REPLY} pref 27000
-ip ${fam} route flush table ${TABLE_REPLY}
+ip ${fam} route flush table ${TABLE_REPLY} 2>/dev/null
 ip ${fam} route add default via ${gw} dev ${WAN_IF} table ${TABLE_REPLY}
 
 # основной маршрут - в туннель, резервный - через шлюз
