@@ -1,6 +1,8 @@
-### [Pull from Docker Hub](https://hub.docker.com/r/wiktorbgu/byedpi-hev-socks5-tunnel)
+### [Pull from Docker Hub](https://hub.docker.com/r/atomicpowerman/byedpi-hev-socks5-tunnel-ipv6)
 
 ByeDPI + hev-socks5-tunnel в одном контейнере: весь трафик, пришедший в контейнер, заворачивается в tun → SOCKS5 → ByeDPI. Поддерживаются **IPv4 и IPv6**.
+
+Основное отличие от оригинального проекта [wiktorbgu/byedpi-hev-socks5-tunnel](https://github.com/wiktorbgu/byedpi-hev-socks5-tunnel) только в наличии поддержки IPv6
 
 Подробная инструкция настройки Mikrotik: [habr.ru](https://habr.com/ru/articles/838452/) или [web.archive.org](https://web.archive.org/web/*/https://habr.com/ru/articles/838452/) (на обоих ресурсах доступно только из-за границы).
 
